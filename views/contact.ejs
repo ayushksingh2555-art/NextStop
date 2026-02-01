@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 20px;
+        } */
+
+        .contact-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+            height: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        .flash-message {
+            display: none;
+            text-align: center;
+            background: #4BB543;
+            color: #fff;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #2575fc;
+            box-shadow: 0 0 10px rgba(37, 117, 252, 0.3);
+            outline: none;
+        }
+
+        .contact-form textarea {
+            resize: none;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            background: #2575fc;
+            color: #fff;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #6a11cb;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-box {
+            flex: 1;
+            min-width: 150px;
+            background: #f7f7f7;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-box h4 {
+            margin-bottom: 10px;
+            color: #2575fc;
+        }
+
+        .info-box p {
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: #2575fc;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #6a11cb;
+        }
+
+        .map-container {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact-info {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contact-container">
+        <h2>Contact Us</h2>
+        <div class="flash-message" id="flashMessage">Message sent successfully!</div>
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your Name" name="name" required>
+            <input type="email" placeholder="Your Email" name="email" required>
+            <input type="text" placeholder="Subject" name="subject" required>
+            <textarea placeholder="Your Message" name="message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+            <div class="info-box">
+                <h4><i class="fas fa-map-marker-alt"></i> Address</h4>
+                <p>Tindola Barabanki, Lucknow, India</p>
+            </div>
+            <div class="info-box">
+                <h4><i class="fas fa-envelope"></i> Email</h4>
+                <p>ayushksingh2555@gmail.com</p>
+            </div>
+            <div class="info-box">
+                <a href="tel:+91-9670329631" style="text-decoration: none; color: inherit;">
+                <h4><i class="fas fa-phone"></i> Phone</h4>
+                <p>+91-9670329631</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const flashMessage = document.getElementById('flashMessage');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Normally here you'd send form data via AJAX to server
+            // For now, just show the flash message
+            flashMessage.style.display = 'block';
+
+            setTimeout(() => {
+                flashMessage.style.display = 'none';
+                form.reset();
+            }, 3000);
+        });
+    </script>
+
+</body>
+
+</html>

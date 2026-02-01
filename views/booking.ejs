@@ -1,0 +1,35 @@
+<h2>Book: <%= pkg.name %>
+</h2>
+
+<form action="/create-order" method="POST" class="mt-4 shadow p-4 rounded bg-light ">
+
+    <input type="hidden" name="packageName" value="<%= pkg.name %>">
+    <input type="hidden" name="amount" value="<%= pkg.price %>">
+
+    <div class="mb-3">
+        <label>Your Name</label>
+        <input type="text" name="name" required class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" required class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input type="text" name="phone" required class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>No. of Persons</label>
+        <input type="number" name="persons" required class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Travel Date</label>
+        <input type="date" name="date" required class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Proceed to Payment</button>
+</form>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Payment</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .payment-card {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .payment-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .btn-pay {
+            width: 100%;
+            background: #0066d6;
+            color: white;
+            padding: 12px;
+            border: none;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .btn-pay:hover {
+            background: #0047a0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="payment-card">
+        <h2>Complete Your Payment</h2>
+        <p><b>Package:</b>
+            <%= packageName %>
+        </p>
+        <p><b>Amount:</b> ₹<%= amount/100 %>
+        </p>
+
+        <button class="btn-pay" id="payBtn">Pay Now</button>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        var options = {
+            "key": "<%= key_id %>",
+            "amount": "<%= amount %>",
+            "currency": "INR",
+            "name": "NextStop Tours",
+            "description": "Tour Booking Payment",
+            "order_id": "<%= order_id %>",
+            "handler": function (response) {
+                window.location.href = "/payment-success?payment_id=" + response.razorpay_payment_id;
+            },
+            "theme": {
+                "color": "#0066d6"
+            }
+        };
+
+        document.getElementById('payBtn').onclick = function () {
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        };
+    </script>
+
+</body>
+
+</html>

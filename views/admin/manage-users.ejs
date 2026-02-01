@@ -1,0 +1,25 @@
+<% layout('../layouts/main') %>
+
+    <h2>Manage Users</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% users.forEach(u=> { %>
+                <tr>
+                    <td>
+                        <%= u.name %>
+                    </td>
+                    <td>
+                        <%= u.email %>
+                    </td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>

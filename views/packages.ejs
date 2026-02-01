@@ -1,0 +1,23 @@
+
+
+<h2 class="mb-4 text-center">All Tour Packages</h2>
+
+<div class="row">
+    <% packages.forEach(pkg => { %>
+    <div class="col-md-4 mb-4">
+        <a href="/packages/<%= pkg._id %>" style="text-decoration: none; color: inherit;">
+        <div class="card shadow card-hover">
+            <img src="<%= pkg.image %>" class="card-img-top">
+            <div class="card-body">
+                <h5><%= pkg.name %></h5>
+                <p><%= pkg.location %></p>
+                <p>₹<%= pkg.price %></p>
+                <a href="/packages/<%= pkg._id %>" class="btn btn-outline-primary w-100">View Details</a>
+            </div>
+        </div>
+        </a>
+    </div>
+    <% }) %>
+</div>
+
+

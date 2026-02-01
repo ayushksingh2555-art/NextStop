@@ -1,0 +1,38 @@
+<% layout('../layouts/main') %>
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Manage Packages</h2>
+        <a href="/admin/packages/add" class="btn btn-primary">Add Package</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Price</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% packages.forEach(pkg=> { %>
+                <tr>
+                    <td>
+                        <%= pkg.name %>
+                    </td>
+                    <td>
+                        <%= pkg.location %>
+                    </td>
+                    <td>₹<%= pkg.price %>
+                    </td>
+                    <td><img src="<%= pkg.image %>" width="80"></td>
+                    <td>
+                        <a href="/admin/packages/edit/<%= pkg._id %>" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="/admin/packages/delete/<%= pkg._id %>" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                <% }); %>
+        </tbody>
+    </table>
